@@ -11,6 +11,8 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class MainRequest {
@@ -25,6 +27,8 @@ public class MainRequest {
         HttpURLConnection connection = (HttpURLConnection)url.openConnection();
         connection.setRequestMethod("GET");
         int responseCode = connection.getResponseCode();
+
+
         if (responseCode != 200) {
             throw new RuntimeException("Error en la conexión: " + responseCode);
         } else {
@@ -64,8 +68,53 @@ public class MainRequest {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Map<String, Double> monedas = new HashMap<>();
+        monedas.put("USD", 1.0);
+        monedas.put("AED", 3.6725);
+        monedas.put("AFN", 69.1704);
+        monedas.put("ALL", 83.2917);
+        monedas.put("AMD", 383.2031);
+        monedas.put("ANG", 1.79);
+        monedas.put("AOA", 920.1844);
+        monedas.put("ARS", 1292.33);
+        monedas.put("AUD", 1.5462);
+        monedas.put("AWG", 1.79);
+        monedas.put("AZN", 1.7);
+        monedas.put("BAM", 1.6782);
+        monedas.put("BBD", 2.0);
+        monedas.put("BDT", 121.4794);
+        monedas.put("BGN", 1.6778);
+        monedas.put("BHD", 0.376);
+        monedas.put("BIF", 2972.3913);
+        monedas.put("BMD", 1.0);
+        monedas.put("BND", 1.2844);
+        monedas.put("BOB", 6.9226);
+        monedas.put("BRL", 5.4435);
+        monedas.put("BSD", 1.0);
+        monedas.put("BTN", 87.0649);
+        monedas.put("BWP", 13.7348);
+        monedas.put("BYN", 3.1968);
+        monedas.put("BZD", 2.0);
+        monedas.put("CAD", 1.3851);
+        monedas.put("CHF", 0.8071);
+        monedas.put("CLP", 964.0164);
+        monedas.put("CNY", 7.1836);
+        monedas.put("COP", 4016.1485);
+        monedas.put("CRC", 504.9969);
+        monedas.put("MXN", 18.8131);
+        monedas.put("EUR", 0.8581);
+        monedas.put("JPY", 147.708);
+        monedas.put("GBP", 0.741);
+        monedas.put("ARS", 1292.33);
 
         try {
+            int i =1 ;
+            for (String clave : monedas.keySet()) {
+                System.out.println(i + ". " + clave);
+                i++;
+            }
+
+
             System.out.print("Ingresa el código de la Moneda de origen: ");
             String codigoMonedaOrigen = scanner.nextLine().toUpperCase();
             System.out.print("Ingresa el código de la Moneda de destino: ");
